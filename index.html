@@ -1,58 +1,100 @@
 <!doctype html>
-<html lang="en" class="no-js">
-  <base target="_blank">
-  <meta charset="UTF-8" />
-  <title>Griffin S. Ansel</title>
-  <meta name="description" content="Hi, my name is Griffin Ansel! I'm an MIT student studying Computer Science and Economics.">
-  <link rel=“canonical” href="https://gansel51.github.io/" />
-  <meta property="og:title" content="Griffin S. Ansel" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://gansel51.github.io/" />
-  <meta property="og:image" content="https://https://gansel51.github.io/assets/headshot.jpg" />
-  <meta property="og:description" content="Hi, my name is Griffin Ansel! I'm an MIT student studying Computer Science and Economics." />
-  <link rel="shortcut icon" type="image/png" href="assets/favicon.png">
-  <link rel="apple-touch-icon" href="assets/favicon.png">
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.2.0/css/all.css" integrity="sha384-hWVjflwFxL6sNzntih27bfxkr27PmbbK/iSvJ+a4+0owXq79v+lsFkW54bOGbiDQ" crossorigin="anonymous" type="text/css">
-  <!-- remember, jQuery is completely optional -->
-  <!-- <script type='text/javascript' src='js/jquery-1.11.1.min.js'></script> -->
-  <script type="text/javascript" src="js/jquery.particleground.js"></script>
-  <script type="text/javascript" src="js/demo.js"></script>
+  <title>Griffin S. Ansel</title>
+  <meta name="description" content="Griffin Ansel: software and cloud infrastructure engineer, founder of Oakland Labs, and MIT CS + Economics alum.">
+  <link rel="canonical" href="https://griffinansel.com/">
+  <meta name="theme-color" content="#000010">
 
+  <meta property="og:title" content="Griffin S. Ansel">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://griffinansel.com/">
+  <meta property="og:image" content="https://griffinansel.com/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:description" content="Software and cloud infrastructure engineer, founder of Oakland Labs, MIT CS + Economics alum.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate&family=Roboto:wght@300;400&family=JetBrains+Mono:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Griffin S. Ansel",
+    "url": "https://griffinansel.com/",
+    "image": "https://griffinansel.com/assets/headshot.jpg",
+    "jobTitle": "Cloud Infrastructure Engineer",
+    "worksFor": { "@type": "Organization", "name": "Oakland Labs", "url": "https://oaklandlabs.app" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Massachusetts Institute of Technology" },
+    "sameAs": ["https://www.linkedin.com/in/griffinansel", "https://github.com/gansel51"]
+  }
+  </script>
+  <script src="js/particles.js" defer></script>
+  <script src="js/terminal.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 
 <body>
-
-<div id="particles">
+<main id="particles">
   <div id="intro">
-      <h2 style="font-family: 'Syncopate', sans-serif; font-weight: 15;">Griffin S. Ansel</h2>
-      <h3 id="subheader">Full stack engineer with more than 6 years of experience</h3>
-        <hr style="width: 50%; background-color: #E83951; border-color: #E83951;">
-    <div id="links">
-      <a href="mailto:gansel@mit.edu" class="link-item">
-        <i class="fas fa-envelope" aria-hidden="true"></i>
-        <span class="link-label">Email Me</span>
+    <h1>Griffin S. Ansel</h1>
+    <p id="subheader">
+      <span class="visually-hidden">Cloud infrastructure engineer, founder of Oakland Labs, MIT CS and Economics alum.</span>
+      <span id="typed" aria-hidden="true">Cloud infrastructure engineer</span><span class="caret" aria-hidden="true"></span>
+    </p>
+    <div class="divider" role="presentation"></div>
+    <nav id="links" aria-label="Contact and profiles">
+      <a href="#contact" class="link-item" id="email-link" data-user="griffin.ansel" data-domain="gmail.com">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.6-8-5.6zM5.6 7 12 11.5 18.4 7H5.6z"/></svg>
+        <span class="link-label">Email</span>
       </a>
-      <a href="https://www.linkedin.com/in/griffinansel" class="link-item">
-        <i class="fab fa-linkedin" aria-hidden="true"></i>
-        <span class="link-label">My LinkedIn</span>
+      <a href="https://www.linkedin.com/in/griffinansel" class="link-item" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        <span class="link-label">LinkedIn</span>
       </a>
-      <a href="https://github.com/gansel51" class="link-item">
-        <i class="fab fa-github" aria-hidden="true"></i>
-        <span class="link-label">My GitHub</span>
+      <a href="https://github.com/gansel51" class="link-item" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.83 1.24 1.83 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3z"/></svg>
+        <span class="link-label">GitHub</span>
       </a>
-      <a href="GriffinAnselResume.pdf" class="link-item">
-        <i class="fas fa-file" aria-hidden="true"></i>
-        <span class="link-label">My Resume</span>
+      <a href="GriffinAnselResume.pdf" class="link-item" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm4 18H6V4h7v5h5v11zM8 12h8v2H8v-2zm0 4h8v2H8v-2z"/></svg>
+        <span class="link-label">Resume</span>
       </a>
-      <a href="https://oaklandlabs.app" class="link-item">
-        <i class="fas fa-mobile-alt" aria-hidden="true"></i>
-        <span class="link-label">My Company</span>
+      <a href="https://oaklandlabs.app" class="link-item" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 1H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm0 18H7V5h10v14zm-5 3a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+        <span class="link-label">Oakland Labs</span>
       </a>
-    </div>
+    </nav>
+    <noscript><p class="noscript-email">griffin.ansel [at] gmail [dot] com</p></noscript>
   </div>
-</div>
 
+  <button id="term-toggle" type="button" aria-label="Open terminal" aria-haspopup="dialog">
+    <span aria-hidden="true">&gt;_</span>
+  </button>
+  <p id="term-hint" aria-hidden="true">press <kbd>`</kbd> for a terminal</p>
+</main>
+
+<div id="terminal" role="dialog" aria-modal="true" aria-label="Terminal" hidden>
+  <div class="term-bar">
+    <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+    <span class="term-title">guest@griffinansel.com: ~</span>
+    <button type="button" class="term-close" aria-label="Close terminal">&times;</button>
+  </div>
+  <div class="term-body" id="term-output" aria-live="polite"></div>
+  <form class="term-line" id="term-form" autocomplete="off">
+    <label for="term-input" class="term-prompt">guest@ga:~$</label>
+    <input id="term-input" type="text" spellcheck="false" autocapitalize="off" autocorrect="off">
+  </form>
+</div>
 </body>
 </html>
