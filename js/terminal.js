@@ -1,5 +1,5 @@
 /*
- * Hidden terminal. Open with ` (backquote) or the >_ button, close with Esc.
+ * Hidden terminal. Open with T (or `), or the Open terminal button. Close with Esc.
  * All the content lives in CONTENT below: edit freely.
  */
 (function () {
@@ -215,7 +215,8 @@
     var min = term.querySelector('[data-action="minimize"]');
     max.setAttribute('aria-label', mode === 'maximized' ? 'Restore terminal size' : 'Maximize terminal');
     min.setAttribute('aria-label', mode === 'minimized' ? 'Restore terminal' : 'Minimize terminal');
-    if (mode !== 'minimized') { input.focus(); out.scrollTop = out.scrollHeight; }
+    if (mode === 'minimized') { if (term.contains(document.activeElement)) document.activeElement.blur(); }
+    else { input.focus(); out.scrollTop = out.scrollHeight; }
   }
 
   function open() {
@@ -232,7 +233,10 @@
     term.hidden = true;
     term.classList.remove('minimized', 'maximized');
     toggle.setAttribute('aria-expanded', 'false');
-    (lastFocus && lastFocus.focus ? lastFocus : toggle).focus();
+    if (term.contains(document.activeElement)) document.activeElement.blur();
+    // return focus to whatever opened it; fall back to the launcher button
+    var back = lastFocus && lastFocus !== document.body && document.contains(lastFocus) ? lastFocus : toggle;
+    back.focus({ preventScroll: true });
   }
 
   function init() {
@@ -294,7 +298,9 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { close(); return; }
-      if (e.key === '`' && (term.hidden || term.classList.contains('minimized')) && !e.metaKey && !e.ctrlKey && !e.altKey &&
+      // T opens the terminal; ` / ~ (matched by physical key, so dead-key layouts work) too
+      var isToggleKey = e.code === 'Backquote' || e.key === '`' || e.key === '~' || e.key === 't' || e.key === 'T' || e.key === 'Dead' && e.code === 'Backquote';
+      if (isToggleKey && !e.repeat && (term.hidden || term.classList.contains('minimized')) && !e.metaKey && !e.ctrlKey && !e.altKey &&
           !/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) {
         e.preventDefault();
         open();
