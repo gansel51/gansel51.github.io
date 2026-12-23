@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate&family=Roboto:wght@300;400&family=JetBrains+Mono:wght@400;700&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 
   <script type="application/ld+json">
   {
@@ -39,9 +39,9 @@
     "sameAs": ["https://www.linkedin.com/in/griffinansel", "https://github.com/gansel51"]
   }
   </script>
-  <script src="js/particles.js?v=3" defer></script>
-  <script src="js/terminal.js?v=3" defer></script>
-  <script src="js/main.js?v=3" defer></script>
+  <script src="js/particles.js?v=4" defer></script>
+  <script src="js/terminal.js?v=4" defer></script>
+  <script src="js/main.js?v=4" defer></script>
 </head>
 
 <body>
@@ -75,13 +75,14 @@
         <span class="link-label">Oakland Labs</span>
       </a>
     </nav>
+    <button id="term-toggle" type="button" aria-haspopup="dialog">
+      <span class="term-toggle-icon" aria-hidden="true">&gt;_</span>
+      <span class="term-toggle-label">Open terminal</span>
+      <span class="term-toggle-key" aria-hidden="true">or press <kbd>`</kbd></span>
+    </button>
     <noscript><p class="noscript-email">griffin.ansel [at] gmail [dot] com</p></noscript>
   </div>
 
-  <button id="term-toggle" type="button" aria-label="Open terminal" aria-haspopup="dialog">
-    <span class="term-toggle-icon" aria-hidden="true">&gt;_</span><span class="term-toggle-label" aria-hidden="true">terminal</span>
-  </button>
-  <p id="term-hint" aria-hidden="true">press <kbd>`</kbd> for a terminal</p>
 </main>
 
 <div id="terminal" role="dialog" aria-modal="true" aria-label="Terminal" hidden>

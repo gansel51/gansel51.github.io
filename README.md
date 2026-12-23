@@ -24,7 +24,7 @@ python3 -m http.server 8000
 
 ## Easter eggs
 
-- Press <kbd>`</kbd> (or tap `>_`) to open a terminal. Try `help`, `whoami`, `cat about.txt`, `theme matrix`, `party`, `sudo hire-me`.
+- Click "Open terminal" (or press <kbd>`</kbd>) to open a terminal. Try `help`, `whoami`, `cat about.txt`, `theme matrix`, `party`, `sudo hire-me`.
 - Click or tap the background for a burst.
 - Open the dev console.
 
