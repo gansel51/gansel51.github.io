@@ -208,8 +208,18 @@
     }
   }
 
+  function setMode(mode) {
+    term.classList.remove('minimized', 'maximized');
+    if (mode) term.classList.add(mode);
+    var max = term.querySelector('[data-action="maximize"]');
+    var min = term.querySelector('[data-action="minimize"]');
+    max.setAttribute('aria-label', mode === 'maximized' ? 'Restore terminal size' : 'Maximize terminal');
+    min.setAttribute('aria-label', mode === 'minimized' ? 'Restore terminal' : 'Minimize terminal');
+    if (mode !== 'minimized') { input.focus(); out.scrollTop = out.scrollHeight; }
+  }
+
   function open() {
-    if (!term.hidden) return;
+    if (!term.hidden) { if (term.classList.contains('minimized')) setMode(''); return; }
     lastFocus = document.activeElement;
     term.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
@@ -220,6 +230,7 @@
   function close() {
     if (term.hidden) return;
     term.hidden = true;
+    term.classList.remove('minimized', 'maximized');
     toggle.setAttribute('aria-expanded', 'false');
     (lastFocus && lastFocus.focus ? lastFocus : toggle).focus();
   }
@@ -234,6 +245,24 @@
 
     toggle.addEventListener('click', open);
     term.querySelector('.term-close').addEventListener('click', close);
+    term.querySelector('[data-action="close"]').addEventListener('click', close);
+    term.querySelector('[data-action="minimize"]').addEventListener('click', function (e) {
+      e.stopPropagation();
+      setMode(term.classList.contains('minimized') ? '' : 'minimized');
+    });
+    term.querySelector('[data-action="maximize"]').addEventListener('click', function (e) {
+      e.stopPropagation();
+      setMode(term.classList.contains('maximized') ? '' : 'maximized');
+    });
+    // clicking the title bar of a minimized terminal restores it
+    term.querySelector('.term-bar').addEventListener('click', function (e) {
+      if (term.classList.contains('minimized') && !e.target.closest('button')) setMode('');
+    });
+    term.querySelector('.term-bar').addEventListener('dblclick', function (e) {
+      if (!e.target.closest('button') && !term.classList.contains('minimized')) {
+        setMode(term.classList.contains('maximized') ? '' : 'maximized');
+      }
+    });
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -265,7 +294,7 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { close(); return; }
-      if (e.key === '`' && term.hidden && !e.metaKey && !e.ctrlKey && !e.altKey &&
+      if (e.key === '`' && (term.hidden || term.classList.contains('minimized')) && !e.metaKey && !e.ctrlKey && !e.altKey &&
           !/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) {
         e.preventDefault();
         open();

@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syncopate&family=Roboto:wght@300;400&family=JetBrains+Mono:wght@400;700&display=swap">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=3">
 
   <script type="application/ld+json">
   {
@@ -39,9 +39,9 @@
     "sameAs": ["https://www.linkedin.com/in/griffinansel", "https://github.com/gansel51"]
   }
   </script>
-  <script src="js/particles.js" defer></script>
-  <script src="js/terminal.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/particles.js?v=3" defer></script>
+  <script src="js/terminal.js?v=3" defer></script>
+  <script src="js/main.js?v=3" defer></script>
 </head>
 
 <body>
@@ -79,14 +79,16 @@
   </div>
 
   <button id="term-toggle" type="button" aria-label="Open terminal" aria-haspopup="dialog">
-    <span aria-hidden="true">&gt;_</span>
+    <span class="term-toggle-icon" aria-hidden="true">&gt;_</span><span class="term-toggle-label" aria-hidden="true">terminal</span>
   </button>
   <p id="term-hint" aria-hidden="true">press <kbd>`</kbd> for a terminal</p>
 </main>
 
 <div id="terminal" role="dialog" aria-modal="true" aria-label="Terminal" hidden>
   <div class="term-bar">
-    <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+    <button type="button" class="term-dot term-red" data-action="close" aria-label="Close terminal"><span aria-hidden="true">&times;</span></button>
+    <button type="button" class="term-dot term-yellow" data-action="minimize" aria-label="Minimize terminal"><span aria-hidden="true">&minus;</span></button>
+    <button type="button" class="term-dot term-green" data-action="maximize" aria-label="Maximize terminal"><span aria-hidden="true">+</span></button>
     <span class="term-title">guest@griffinansel.com: ~</span>
     <button type="button" class="term-close" aria-label="Close terminal">&times;</button>
   </div>
