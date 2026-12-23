@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Hello, fellow engineer
   if (window.console) {
     console.log(
-      '%c👋 Hey there, curious engineer.%c\nPress T on the page for a terminal. Source: https://github.com/gansel51/gansel51.github.io',
+      '%c👋 Hey there, curious engineer.%c\nTry the terminal under the links. Source: https://github.com/gansel51/gansel51.github.io',
       'color:#E83951;font-size:16px;font-weight:bold;',
       'color:#5cbdaa;font-size:12px;'
     );

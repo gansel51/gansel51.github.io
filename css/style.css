@@ -150,22 +150,6 @@ h1 {
   animation: nudge 2.4s ease-out 3s 2;
 }
 .term-toggle-icon { color: var(--particle); font-weight: 700; }
-.term-toggle-key { color: rgba(255, 255, 255, 0.55); font-size: 12px; }
-.term-toggle-key kbd {
-  display: inline-block;
-  min-width: 22px;
-  margin-left: 4px;
-  padding: 1px 6px;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--fg);
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-bottom-width: 2px;
-  border-radius: 4px;
-  text-align: center;
-}
 #term-toggle:hover {
   border-color: var(--accent);
   background: rgba(232, 57, 81, 0.12);
@@ -173,10 +157,6 @@ h1 {
 }
 #term-toggle:hover .term-toggle-icon { color: var(--accent); }
 
-/* touch devices have no backquote key: drop the hint */
-@media (hover: none) {
-  .term-toggle-key { display: none; }
-}
 
 /* ---------- terminal ---------- */
 

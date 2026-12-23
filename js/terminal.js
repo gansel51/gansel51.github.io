@@ -1,5 +1,5 @@
 /*
- * Hidden terminal. Open with T (or `), or the Open terminal button. Close with Esc.
+ * Terminal. Open with the Open terminal button, close with Esc.
  * All the content lives in CONTENT below: edit freely.
  */
 (function () {
@@ -298,14 +298,6 @@
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') { close(); return; }
-      // T opens the terminal; ` / ~ (matched by physical key, so dead-key layouts work) too
-      var isToggleKey = e.code === 'Backquote' || e.key === '`' || e.key === '~' || e.key === 't' || e.key === 'T' || e.key === 'Dead' && e.code === 'Backquote';
-      if (isToggleKey && !e.repeat && (term.hidden || term.classList.contains('minimized')) && !e.metaKey && !e.ctrlKey && !e.altKey &&
-          !/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) {
-        e.preventDefault();
-        open();
-        return;
-      }
       // simple focus trap while open
       if (e.key === 'Tab' && !term.hidden && document.activeElement !== input) {
         var f = term.querySelectorAll('button, input, a[href]');
